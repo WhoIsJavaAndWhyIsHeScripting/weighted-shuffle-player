@@ -9,6 +9,8 @@ import java.util.ArrayList;
 import javazoom.jl.player.advanced.AdvancedPlayer;
 import javazoom.jl.player.advanced.PlaybackEvent;
 
+import capstone.pages.PlayerUI;
+
 public class MusicPlayer extends PlaybackListener{
     private static final Object playSignal = new Object();
 

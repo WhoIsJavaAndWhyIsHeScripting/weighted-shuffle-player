@@ -1,4 +1,4 @@
-package capstone;
+package capstone.pages;
 
 import java.awt.Color;
 import java.awt.Component;
@@ -21,6 +21,9 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JSlider;
 import javax.swing.SwingConstants;
+
+import capstone.MusicPlayer;
+import capstone.Song;
 
 public class PlayerUI extends JPanel {
 
