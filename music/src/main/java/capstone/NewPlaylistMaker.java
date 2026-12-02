@@ -5,6 +5,8 @@ import java.awt.event.ActionListener;
 
 import javax.swing.*;
 
+import capstone.pages.ImportPageUI;
+
 public class NewPlaylistMaker extends JFrame {
     public NewPlaylistMaker() {
         setTitle("Create New Playlist");
