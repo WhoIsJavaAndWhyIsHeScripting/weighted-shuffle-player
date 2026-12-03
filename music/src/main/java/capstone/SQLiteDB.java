@@ -1,13 +1,17 @@
 package capstone;
-import java.sql.*;
-import java.util.*;
 import java.nio.file.Path;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.ArrayList;
 
 public class SQLiteDB {
     private static String connectionUrl;
     private static Connection connection;
     static {
-        connectionUrl = "jdbc:sqlite:" + Path.of("music", "data", "songs.db").toString();
+        connectionUrl = "jdbc:sqlite:" + Path.of("data", "songs.db").toString();
         // initialize tables
         try {
             connection = DriverManager.getConnection(connectionUrl);
