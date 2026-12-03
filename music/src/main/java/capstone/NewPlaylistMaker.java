@@ -41,7 +41,7 @@ public class NewPlaylistMaker extends JFrame {
             String playlistName = pNameField.getText();
             if (playlistName != null) SQLiteDB.createPlaylist(playlistName);
             setVisible(false);
-            ImportPageUI i = new ImportPageUI(playlistName);
+            ImportPageUI i = new ImportPageUI();
             i.basicPageLayout();
             revalidate();
             repaint();

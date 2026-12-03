@@ -7,7 +7,7 @@ import javax.swing.*;
 
 import capstone.SQLiteDB;
 
-public class UserUI extends JPanel implements ActionListener {
+public class UserUI extends JPanel {
     private int scWidth;
     private int scHeight;
     private JTextField usernameInput;
@@ -19,9 +19,6 @@ public class UserUI extends JPanel implements ActionListener {
         setLayout(new GridBagLayout());
 
         UIManager.put("Label.font", new Font("Futura-Medium", Font.PLAIN, 16));
-    }
-
-    public void loginPageLayout() {
         GridBagConstraints c = new GridBagConstraints();
         c.insets = new Insets(20,20,20,20);
 
@@ -60,25 +57,22 @@ public class UserUI extends JPanel implements ActionListener {
         c.ipadx = 20;
         c.ipady = 20;
         c.gridwidth = 2;
-        loginButton.addActionListener(this);
+        loginButton.addActionListener(e -> {
+            String user = usernameInput.getText();
+            String pass = passwordInput.getText();
+            boolean loginAttempt = SQLiteDB.loginUser(user, pass);
+            if (loginAttempt == true) {
+                setVisible(false);
+                // switch to home page later
+                HomePageUI h = new HomePageUI();
+                h.homePageLayout();
+            } else {
+                loginFailPopup();
+            }
+        });
         add(loginButton, c);
         revalidate();
         repaint();
-    }
-    // when clicking the login button, you are redirected to the home page if your password is correct
-    // otherwise, a "password incorrect" message is displayed
-    public void actionPerformed(ActionEvent e) {
-        String user = usernameInput.getText();
-        String pass = passwordInput.getText();
-        boolean loginAttempt = SQLiteDB.loginUser(user, pass);
-        if (loginAttempt == true) {
-            setVisible(false);
-            // switch to home page later
-            HomePageUI h = new HomePageUI();
-            h.homePageLayout();
-        } else {
-            loginFailPopup();
-        }
     }
 
     public void loginFailPopup() {
