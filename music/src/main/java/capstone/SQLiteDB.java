@@ -1,12 +1,13 @@
 package capstone;
 import java.sql.*;
 import java.util.*;
+import java.nio.file.Path;
 
 public class SQLiteDB {
     private static String connectionUrl;
     private static Connection connection;
     static {
-        connectionUrl = "jdbc:sqlite:music//data//songs.db";
+        connectionUrl = "jdbc:sqlite:" + Path.of("music", "data", "songs.db").toString();
         // initialize tables
         try {
             connection = DriverManager.getConnection(connectionUrl);
@@ -136,6 +137,7 @@ public class SQLiteDB {
     // password: the input password in the login screen
     // returns whether the login/account creation was successful
     public static boolean loginUser(String username, String password) {
+         System.out.println(connectionUrl);
         try {
             Connection connection = DriverManager.getConnection(connectionUrl);
             Statement stmt = connection.createStatement();
@@ -146,6 +148,7 @@ public class SQLiteDB {
             User.setUsername(dbUser);
             User.setPassword(dbPassword);
             // adds the new user account to the database if one doesn't exist already
+            System.out.println(dbUser + " " + dbPassword);
             if (dbUser == null) {
                 String addUserSql = "INSERT INTO Users VALUES ("
                 + "'" +  username + "', "
