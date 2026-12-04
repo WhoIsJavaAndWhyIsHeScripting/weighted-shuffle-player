@@ -1,6 +1,5 @@
 package capstone.pages;
 
-import java.awt.CardLayout;
 import javax.swing.*;
 import javax.swing.border.Border;
 
@@ -9,21 +8,26 @@ import java.awt.*;
 import java.awt.event.*;
 
 public class UI extends JFrame {
-    public final String HOMEPAGE;
-    public final String LOGINPAGE;
-    public final String IMPORTSONGSPAGE;
-
-    public UI() {
-
+    public static final String HOMEPAGE;
+    public static final String LOGINPAGE;
+    public static final String IMPORTSONGSPAGE;
+    private static final CardLayout CL;
+    private static final JPanel pages;
+    
+    static {
         HOMEPAGE = "Home";
         LOGINPAGE = "Login";
         IMPORTSONGSPAGE = "Import Songs";
 
+        pages = new JPanel(new CardLayout());
+        CL = (CardLayout)(pages.getLayout());
+    }
+    
+    public UI() {
         JPanel login = new UserUI();
         JPanel home = new HomePageUI();
-        JPanel importSongs = new ImportPageUI();   
+        JPanel importSongs = new ImportPageUI();
         
-        JPanel pages = new JPanel(new CardLayout());
         pages.add(login, LOGINPAGE);
         pages.add(home, HOMEPAGE);
         pages.add(importSongs, IMPORTSONGSPAGE);
@@ -37,7 +41,10 @@ public class UI extends JFrame {
         setLayout(new BorderLayout());
 
         add(pages, BorderLayout.CENTER);
-        CardLayout cl = (CardLayout)(pages.getLayout());
-        cl.show(pages, LOGINPAGE);
+        CL.show(pages, LOGINPAGE);
     } 
+
+    public static void switchPage(String page) {
+        CL.show(pages, page);
+    }
 }

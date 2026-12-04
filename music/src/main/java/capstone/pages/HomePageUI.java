@@ -18,10 +18,8 @@ public class HomePageUI extends JPanel implements ActionListener {
     public HomePageUI() {
         setLayout(new GridBagLayout());
         setBackground(new Color(0xF3F3F3));
-    }
 
-    public void homePageLayout() {
-        GridBagConstraints c = new GridBagConstraints();
+                GridBagConstraints c = new GridBagConstraints();
   
         sidebar = new JPanel(new GridBagLayout());
         sidebar.setBackground(new Color(0xFFFFFF));
@@ -51,13 +49,13 @@ public class HomePageUI extends JPanel implements ActionListener {
         sidebar.add(createPlaylistButton, c);
 
         ArrayList<Playlist> userPlaylists = SQLiteDB.getPlaylists();
+        System.out.println("Playlists: " + userPlaylists);
         for (int i = 0; i < userPlaylists.size(); i++) {
            displayPlaylist(userPlaylists.get(i), i+1); 
         }
         revalidate();
         repaint();
     }
-
     public void displayPlaylist(Playlist p, int yPos) {
         JButton playlistContainer = new JButton();
         playlistContainer.setText(p.getName());

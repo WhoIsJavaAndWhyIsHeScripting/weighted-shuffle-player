@@ -47,7 +47,7 @@ public class UserUI extends JPanel {
         c.fill = GridBagConstraints.HORIZONTAL;
         c.weightx = 0.5;
         add(passwordInput, c);
-
+        // this button will check whether the user's password matches what's in the database
         JButton loginButton = new JButton();
         loginButton.setText("Login");
         c.gridx = 0;
@@ -62,10 +62,7 @@ public class UserUI extends JPanel {
             String pass = passwordInput.getText();
             boolean loginAttempt = SQLiteDB.loginUser(user, pass);
             if (loginAttempt == true) {
-                setVisible(false);
-                // switch to home page later
-                HomePageUI h = new HomePageUI();
-                h.homePageLayout();
+                UI.switchPage(UI.HOMEPAGE);
             } else {
                 loginFailPopup();
             }

@@ -7,7 +7,7 @@ public class SQLiteDB {
     private static String connectionUrl;
     private static Connection connection;
     static {
-        connectionUrl = "jdbc:sqlite:" + Path.of("music", "data", "songs.db").toString();
+        connectionUrl = "jdbc:sqlite:" + Path.of("data", "songs.db").toString();
         // initialize tables
         try {
             connection = DriverManager.getConnection(connectionUrl);
@@ -137,7 +137,6 @@ public class SQLiteDB {
     // password: the input password in the login screen
     // returns whether the login/account creation was successful
     public static boolean loginUser(String username, String password) {
-         System.out.println(connectionUrl);
         try {
             Connection connection = DriverManager.getConnection(connectionUrl);
             Statement stmt = connection.createStatement();
