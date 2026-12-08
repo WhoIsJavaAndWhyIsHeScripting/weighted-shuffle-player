@@ -27,7 +27,7 @@ import capstone.Song;
 
 public class PlayerUI extends JPanel {
 
-    public static final Color FRAME_COLOR = Color.BLACK;
+    public static final Color FRAME_COLOR = Color.MAGENTA;
     public static final Color TEXT_COLOR = Color.CYAN;
 
     private MusicPlayer musicPlayer;

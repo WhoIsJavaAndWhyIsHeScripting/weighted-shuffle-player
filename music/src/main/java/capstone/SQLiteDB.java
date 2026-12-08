@@ -12,7 +12,7 @@ public class SQLiteDB {
     private static Connection connection;
     static {
         connectionUrl = "jdbc:sqlite:" + Path.of("data", "songs.db").toString();
-        // initialize tables
+        // initialize tables 
         try {
             connection = DriverManager.getConnection(connectionUrl);
             System.out.println("database connected! ^_^");
